@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>District Bank of India</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- Circular bank logo, reused with <use href="#logo"> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 120 120">
+    <circle cx="60" cy="60" r="58" fill="#0e2233" stroke="#f2b134" stroke-width="3"/>
+    <circle cx="60" cy="60" r="35" fill="#17364d" stroke="#f2b134" stroke-width="1.5"/>
+    <path id="logoRing" d="M14,60a46,46 0 1,1 92,0a46,46 0 1,1 -92,0" fill="none"/>
+    <text font-size="10" font-weight="700" fill="#f2b134">
+      <textPath href="#logoRing" textLength="285" lengthAdjust="spacing">DISTRICT BANK OF INDIA • </textPath>
+    </text>
+    <g fill="#f2b134">
+      <path d="M60 40L84 52H36Z"/>
+      <rect x="41" y="55" width="5" height="19"/><rect x="52" y="55" width="5" height="19"/>
+      <rect x="63" y="55" width="5" height="19"/><rect x="74" y="55" width="5" height="19"/>
+      <rect x="36" y="76" width="48" height="4"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ============ 1. LANDING ============ -->
+<main id="landing" class="screen active">
+  <div>
+    <svg class="logo logo-lg" role="img" aria-label="District Bank of India logo"><use href="#logo"/></svg>
+    <h1>District Bank of India</h1>
+    <p>Choose how you want to continue</p>
+    <div class="roles">
+      <button class="role" data-go="customer">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="16" r="8"/><path d="M8 42c0-9 7-15 16-15s16 6 16 15"/></svg>
+        Bank customer
+      </button>
+      <button class="role" data-go="employee">
+        <svg viewBox="0 0 48 48"><circle cx="24" cy="14" r="7"/><path d="M9 42c0-9 6-14 15-14s15 5 15 14M24 28v8M20 31l4 5 4-5"/></svg>
+        Bank employee
+      </button>
+    </div>
+  </div>
+</main>
+
+<!-- ============ 2. CUSTOMER ============ -->
+<main id="customer" class="screen">
+  <header class="topbar">
+    <button class="btn-ghost" data-go="landing">← Back</button>
+    <h2 class="brand"><svg class="logo logo-sm" aria-hidden="true"><use href="#logo"/></svg>District Bank of India</h2>
+    <button class="calc-btn" id="openCalc" aria-label="Open calculator">🖩</button>
+  </header>
+
+  <div class="layout">
+    <section class="panel">
+      <div class="calc-grid">
+        <div>
+          <label for="amount">Amount to invest (₹)</label>
+          <input id="amount" inputmode="numeric" autocomplete="off" value="1,00,000">
+          <div class="words" id="amountWords" aria-live="polite"></div>
+
+          <label>Time</label>
+          <div class="time">
+            <input id="years" type="number" min="0" max="10" value="3" aria-label="Years"> years
+            <input id="months" type="number" min="0" max="11" value="0" aria-label="Months"> months
+          </div>
+
+          <label>Rate of interest (per year)</label>
+          <div class="rate" id="rate">7.10%</div>
+          <label class="check"><input type="checkbox" id="senior"> Senior citizen (+0.50%)</label>
+
+          <div class="result">
+            <div>Amount you will receive</div>
+            <div class="result-total" id="total">₹0</div>
+            <div class="split-bar"><i id="bar"></i></div>
+            <div class="split-labels"><span id="invested"></span><span id="interest"></span></div>
+          </div>
+        </div>
+        <div class="ad">Ads<br>(sponsor banner)</div>
+      </div>
+
+      <h3>Deposit interest rates</h3>
+      <table class="rates">
+        <thead><tr><th>Tenure</th><th>Rate</th></tr></thead>
+        <tbody id="rateRows"></tbody>
+      </table>
+      <p class="note">Sample rates for demonstration. Interest compounds quarterly.</p>
+
+      <p>Interested? Need to talk to us? <button class="btn" id="openContact">Contact the bank</button></p>
+    </section>
+
+    <aside class="panel">
+      <h3>Other investment ideas</h3>
+      <div class="metal"><small>Gold (24K)</small><strong id="goldPrice">…</strong><small id="goldPer10"></small></div>
+      <div class="metal silver"><small>Silver</small><strong id="silverPrice">…</strong><small id="silverPerKg"></small></div>
+      <button class="btn-outline" id="refreshMetals">Refresh rates</button>
+      <p class="note" id="metalsNote"></p>
+    </aside>
+  </div>
+</main>
+
+<!-- ============ 3. EMPLOYEE LOGIN ============ -->
+<main id="login" class="screen">
+  <form class="login-box" id="loginForm">
+    <svg class="logo logo-md" aria-hidden="true"><use href="#logo"/></svg>
+    <h2>Employee login</h2>
+    <label for="loginUser">Username</label>
+    <input id="loginUser" autocomplete="username" required>
+    <label for="loginPass">Password</label>
+    <input id="loginPass" type="password" autocomplete="current-password" required>
+    <p class="error" id="loginError" hidden></p>
+    <button class="btn wide" type="submit">Sign in</button>
+    <p><button class="link" type="button" data-go="landing">← Back</button></p>
+  </form>
+</main>
+
+<!-- ============ 4. EMPLOYEE ============ -->
+<main id="employee" class="screen">
+  <header class="topbar">
+    <button class="btn-ghost" data-go="landing">← Back</button>
+    <h2 class="brand"><svg class="logo logo-sm" aria-hidden="true"><use href="#logo"/></svg>Employee desk</h2>
+    <span class="who" id="whoName"></span>
+    <button class="btn-ghost" id="logoutBtn">Log out</button>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="predict">Subscription predictor</button>
+    <button class="tab" data-tab="bulk">Call list (upload)</button>
+    <button class="tab" data-tab="saved">Saved lists</button>
+    <button class="tab" data-tab="enquiries">Enquiries</button>
+  </nav>
+
+  <!-- tab: single prediction -->
+  <section class="tab-panel active" id="tab-predict">
+    <div class="predict">
+      <div class="forms" id="predictForm"></div>
+      <aside class="gauge-card">
+        <h3>Term deposit prediction</h3>
+        <div class="gauge">
+          <svg viewBox="0 0 200 200" role="img" aria-label="Probability ring">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#0e2233" stroke-width="16"/>
+            <circle id="gaugeRing" cx="100" cy="100" r="80" fill="none" stroke-width="16" stroke-linecap="round" transform="rotate(-90 100 100)"/>
+          </svg>
+          <div class="gauge-center">
+            <div class="gauge-num"><span id="gaugeNum">0</span><small>%</small></div>
+            <div>chance to subscribe</div>
+          </div>
+        </div>
+        <h3 id="gaugeTitle"></h3>
+        <div id="gaugeText"></div>
+        <button class="btn-ghost" id="resetForm">Reset</button>
+        <p class="note warn" id="predictError" hidden></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- tab: upload a file -->
+  <section class="tab-panel" id="tab-bulk">
+    <div class="layout single">
+      <div class="panel">
+        <h3>Call list from a file</h3>
+        <label class="drop" id="dropZone">
+          <input type="file" id="fileInput" accept=".csv,.xlsx" hidden>
+          <span class="drop-icon">📂</span>
+          <b>Drop a CSV or Excel file here, or click to choose</b>
+          <small>Customers with the highest chance of subscribing are listed first</small>
+        </label>
+        <p class="note">
+          Required columns: age, job, marital, education, default, loan, duration (seconds), campaign, pdays, previous, poutcome.
+          Extra columns such as name or phone are kept.
+          <button class="link" id="sampleBtn">Download a sample file</button>
+        </p>
+        <p id="bulkStatus"></p>
+        <div id="bulkResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- tab: this employee's saved call lists -->
+  <section class="tab-panel" id="tab-saved">
+    <div class="layout single">
+      <div class="panel">
+        <h3>My saved call lists</h3>
+        <p class="note">Every file you upload is saved here under your login. Only you can see your lists.</p>
+        <div id="savedList"></div>
+        <div id="savedView"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- tab: enquiries from MySQL -->
+  <section class="tab-panel" id="tab-enquiries">
+    <div class="layout single">
+      <div class="panel">
+        <h3>Customer enquiries</h3>
+        <div id="enquiryList"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ MODALS ============ -->
+<div class="modal" id="calcModal">
+  <div class="box">
+    <h3>Calculator</h3>
+    <div class="calc-expr" id="calcExpr"></div>
+    <div class="calc-display" id="calcDisplay">0</div>
+    <div class="keys" id="calcKeys"></div>
+    <button class="btn-outline wide" data-close="calcModal">Close</button>
+  </div>
+</div>
+
+<div class="modal" id="contactModal">
+  <div class="box">
+    <h3>Contact the bank</h3>
+    <label for="contactName">Your name</label><input id="contactName">
+    <label for="contactPhone">Phone number</label><input id="contactPhone" inputmode="tel">
+    <label for="contactMsg">Message</label><textarea id="contactMsg" rows="3"></textarea>
+    <p class="actions">
+      <button class="btn" id="sendContact">Send request</button>
+      <button class="btn-outline" data-close="contactModal">Cancel</button>
+    </p>
+    <p class="note" id="contactStatus"></p>
+  </div>
+</div>
+
+<script src="js/utils.js"></script>
+<script src="js/main.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/customer.js"></script>
+<script src="js/calculator.js"></script>
+<script src="js/predictor.js"></script>
+<script src="js/bulk.js"></script>
+<script src="js/saved.js"></script>
+<script src="js/enquiries.js"></script>
+</body>
+</html>
