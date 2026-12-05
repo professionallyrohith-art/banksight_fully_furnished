@@ -14,9 +14,11 @@ MAX_ROWS = 50000
 SESSION_HOURS = 12
 PROB = "call_probability_%"
 
-with open("final_model.pkl", "rb") as f:
-    model = pickle.load(f)
+MODEL_PATH = Path(__file__).resolve().parent / "final_model.pkl"
 
+with open(MODEL_PATH, "rb") as f:
+    model = pickle.load(f)
+    
 app = FastAPI()
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 #@!

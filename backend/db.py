@@ -6,10 +6,44 @@ from sqlalchemy.orm import declarative_base, sessionmaker
 
 # Set DATABASE_URL in your terminal, e.g.
 #   mysql+pymysql://root:YOUR_PASSWORD@localhost:3306/district_bank
-
+"""
 DATABASE_URL = os.getenv("DATABASE_URL", "mysql+pymysql://root:admin@localhost:3306/banksight")
 
 engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+"""
+
+# Database connection URL
+DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    "mysql+pymysql://root:admin@localhost:3306/banksight"
+)
+
+# TiDB CA certificate path (optional for local MySQL)
+CA_CERT_PATH = os.getenv("TIDB_CA_PATH")
+
+# SSL configuration
+connect_args = {}
+
+if CA_CERT_PATH:
+    if not os.path.isfile(CA_CERT_PATH):
+        raise FileNotFoundError(
+            f"TiDB CA certificate not found: {CA_CERT_PATH}"
+        )
+
+    connect_args = {
+        "ssl_ca": CA_CERT_PATH,
+        "ssl_verify_cert": True,
+        "ssl_verify_identity": True
+    }
+
+# Create SQLAlchemy engine
+engine = create_engine(
+    DATABASE_URL,
+    pool_pre_ping=True,
+    connect_args=connect_args
+)
+
+
 SessionLocal = sessionmaker(bind=engine)
 Base = declarative_base()
 
