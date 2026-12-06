@@ -13,36 +13,18 @@ const clamp = (n, min, max) => Math.min(Math.max(Math.floor(n) || 0, min), max);
 const ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ESCAPES[c]);
 
-// The login token lives in sessionStorage, so closing the tab signs the employee out
-const TOKEN_KEY = "dbi_token";
-const NAME_KEY = "dbi_name";
-const getToken = () => { try { return sessionStorage.getItem(TOKEN_KEY) || ""; } catch { return ""; } };
-const getUserName = () => { try { return sessionStorage.getItem(NAME_KEY) || ""; } catch { return ""; } };
-function saveLogin(token, name) {
-  try {
-    if (token) { sessionStorage.setItem(TOKEN_KEY, token); sessionStorage.setItem(NAME_KEY, name); }
-    else { sessionStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(NAME_KEY); }
-  } catch { /* storage blocked: the employee will simply have to sign in again */ }
-}
-
-// Calls the backend and returns the JSON, or throws an error with a readable message
+// Calls the backend and returns JSON, or throws a readable error.
 async function api(path, options = {}) {
-  const headers = { ...(options.headers || {}) };
-  if (getToken()) headers.Authorization = "Bearer " + getToken();
-
   let res;
   try {
-    res = await fetch(API + path, { ...options, headers });
+    res = await fetch(API + path, options);
   } catch {
     throw new Error("Cannot reach the server. Start it with: uvicorn api:app --reload");
   }
   const data = await res.json().catch(() => ({}));
-
-  if (res.status === 401 && path !== "/login") {            // token missing, expired or logged out elsewhere
-    saveLogin("");
-    emit("sessionExpired");
+  if (!res.ok) {
+    throw new Error(typeof data.detail === "string" ? data.detail : "Request failed");
   }
-  if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Request failed");
   return data;
 }
 

@@ -5,7 +5,6 @@ const on = (event, fn) => (listeners[event] ||= []).push(fn);
 const emit = event => (listeners[event] || []).forEach(fn => fn());
 
 function showScreen(name) {
-  if (name === "employee" && !getToken()) name = "login";      // employees must sign in first
   document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === name));
   window.scrollTo(0, 0);
   emit(name);
