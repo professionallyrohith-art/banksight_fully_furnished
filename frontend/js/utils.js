@@ -2,7 +2,7 @@
 
 // When the page is opened by double-click, talk to the local backend directly.
 // When the backend serves the page (http://localhost:8000), use relative URLs.
-const API = location.protocol === "file:" ? "http://localhost:8000" : "";
+const API = "https://subdued-untaxed-unnamed.ngrok-free.dev";
 const JSON_HEADERS = { "Content-Type": "application/json" };
 
 const $ = (selector, root = document) => root.querySelector(selector);
