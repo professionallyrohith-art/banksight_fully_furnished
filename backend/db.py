@@ -15,7 +15,7 @@ engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 # Database connection URL
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
-    "mysql+pymysql://root:admin@localhost:3306/banksight"
+    "mysql://3gDnDH4gXdzNL6X.root:lFpa7c4ExfjuOctb@gateway01.ap-northeast-1.prod.aws.tidbcloud.com:4000/banksight"
 )
 
 # TiDB CA certificate path (optional for local MySQL)
