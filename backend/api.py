@@ -12,7 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from backend.prep import preprocess, clean, REQUIRED
-from db import SessionLocal, Enquiry, User, SavedList
+from backend.db import SessionLocal, Enquiry, User, SavedList
 
 MAX_ROWS = 50000
 PROB = "call_probability_%"
