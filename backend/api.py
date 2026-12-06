@@ -11,7 +11,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from prep import preprocess, clean, REQUIRED
+from backend.prep import preprocess, clean, REQUIRED
 from db import SessionLocal, Enquiry, User, SavedList
 
 MAX_ROWS = 50000
